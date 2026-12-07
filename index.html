@@ -141,6 +141,9 @@
 
       <label class="f" for="unsaid">Điều bạn muốn nói nhưng chưa từng nói <span class="count" data-for="unsaid"></span></label>
       <textarea id="unsaid" maxlength="5000" placeholder="Một lời cảm ơn, một lời xin lỗi, một góp ý..."></textarea>
+
+      <label class="f" for="ideas">Muốn Duy làm video gì? Hay cần trao đổi gì về làm nội dung bằng AI? <span class="count" data-for="ideas"></span></label>
+      <textarea id="ideas" maxlength="5000" placeholder="Một chủ đề bạn muốn xem, một công cụ AI bạn đang thử, hay chỉ muốn rủ nhau vọc vạch..."></textarea>
     </div>
 
     <div class="card">
@@ -202,7 +205,7 @@ const DEMO = !/^https:\/\/script\.google\.com\//.test(CONFIG.ENDPOINT);
 if (DEMO) $('#demoBanner').classList.remove('hidden');
 const openedAt = Date.now();
 const DRAFT_KEY = 'ttmb_draft_v1';
-const TEXT_IDS = ['name','words','first','like','dislike','unsaid'];
+const TEXT_IDS = ['name','words','first','like','dislike','unsaid','ideas'];
 let fbToken = null;
 
 /* ---- Ẩn danh hay để lại tên: tự xác định theo ô tên ---- */
@@ -290,8 +293,8 @@ $('#form').addEventListener('submit', async e => {
   e.preventDefault(); showErr('');
   const mode = (fbToken || val('name')) ? 'named' : 'anon';
   const answers = { relation: pick('relation'), duration: pick('duration'),
-    words: val('words'), first: val('first'), like: val('like'), dislike: val('dislike'), unsaid: val('unsaid') };
-  if (![answers.words, answers.first, answers.like, answers.dislike, answers.unsaid].some(Boolean)) return showErr(ERRORS.empty);
+    words: val('words'), first: val('first'), like: val('like'), dislike: val('dislike'), unsaid: val('unsaid'), ideas: val('ideas') };
+  if (![answers.words, answers.first, answers.like, answers.dislike, answers.unsaid, answers.ideas].some(Boolean)) return showErr(ERRORS.empty);
 
   // Không điền tên = ẩn danh: KHÔNG gửi bất kỳ thông tin nhận diện nào
   const payload = { mode, answers, quote: pick('quote'),
