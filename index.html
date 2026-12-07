@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tôi trong mắt bạn — Duy</title>
+<meta name="description" content="Hãy nói thật với mình: ấn tượng đầu tiên, điều bạn quý, điều bạn chưa thích. Có thể ẩn danh hoàn toàn.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tôi trong mắt bạn">
+<meta property="og:description" content="Mình muốn nghe sự thật — kể cả những điều bạn ngại nói trực tiếp. Có thể ẩn danh hoàn toàn.">
+<meta property="og:image" content="https://duycreative.github.io/toi-trong-mat-ban/og-image.png">
+<meta property="og:url" content="https://duycreative.github.io/toi-trong-mat-ban/">
+<meta name="theme-color" content="#f6f1ea">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f1ea; --paper:#fffdf9; --ink:#1d1b18; --muted:#6f685f; --line:#e5ddd1;
+    --accent:#b4532a; --accent-soft:#f3e3d8; --ok:#3f6b4f;
+    --serif:'Lora',Georgia,serif; --sans:'Be Vietnam Pro',system-ui,-apple-system,sans-serif;
+    --r:18px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:640px;margin:0 auto;padding:28px 20px 64px}
+  .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  h1{font:600 clamp(40px,11vw,64px)/1.05 var(--serif);margin:14px 0 18px;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lead{font-size:18px;color:#3b3732;margin:0 0 24px}
+  .promise{display:grid;gap:10px;margin:0 0 32px;padding:0;list-style:none}
+  .promise li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#3b3732}
+  .promise b{font-weight:600;color:var(--ink)}
+  .dot{flex:0 0 22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+    display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:2px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px;margin-bottom:16px;
+    box-shadow:0 1px 0 rgba(0,0,0,.02),0 12px 32px -24px rgba(60,40,20,.25)}
+  .step{font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-bottom:6px}
+  h2{font:600 22px/1.3 var(--serif);margin:0 0 14px}
+  .note{font-size:13.5px;color:var(--muted);background:#faf6f0;border-radius:12px;padding:10px 12px;margin-top:12px}
+  .hidden{display:none!important}
+  label.f{display:block;font-weight:500;font-size:15px;margin:18px 0 6px}
+  label.f small{font-weight:400;color:var(--muted)}
+  input[type=text],input[type=url],textarea{width:100%;font:16px/1.55 var(--sans);color:var(--ink);background:#fff;
+    border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;transition:border .15s}
+  input:focus,textarea:focus{border-color:var(--ink)}
+  textarea{min-height:96px;resize:vertical}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip input{position:absolute;opacity:0;pointer-events:none}
+  .chip span{display:inline-block;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;font-size:14px;cursor:pointer;background:#fff;transition:.15s}
+  .chip input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .fb-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:12px;border-radius:12px;border:0;
+    background:#1877f2;color:#fff;font:600 15px var(--sans);cursor:pointer}
+  .fb-who{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:#eef4ff}
+  .fb-who img{width:36px;height:36px;border-radius:50%}
+  .fb-who button{margin-left:auto;background:none;border:0;color:var(--muted);text-decoration:underline;font:13px var(--sans);cursor:pointer}
+  .or{text-align:center;color:var(--muted);font-size:13px;margin:14px 0 0}
+  .radio{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1.5px solid var(--line);border-radius:12px;margin-top:8px;cursor:pointer;background:#fff}
+  .radio:has(input:checked){border-color:var(--ink)}
+  .radio input{margin-top:4px;accent-color:var(--ink)}
+  .radio span{font-size:14.5px}
+  .radio small{display:block;color:var(--muted);font-size:13px}
+  .send{width:100%;margin-top:20px;padding:16px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);
+    font:600 17px var(--sans);cursor:pointer;transition:transform .1s,opacity .15s}
+  .send:active{transform:scale(.99)}
+  .send[disabled]{opacity:.55;cursor:wait}
+  .err{color:#a1361b;font-size:14px;margin-top:10px;min-height:1em}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .done{text-align:center;padding:40px 8px}
+  .done .big{font:600 34px/1.2 var(--serif);margin:12px 0}
+  .done p{color:#3b3732}
+  .ghost{display:inline-block;margin-top:16px;padding:12px 20px;border-radius:12px;border:1.5px solid var(--ink);background:none;
+    font:600 15px var(--sans);color:var(--ink);cursor:pointer;text-decoration:none}
+  footer{margin-top:28px;text-align:center;font-size:13px;color:var(--muted)}
+  footer a{color:var(--muted)}
+  .demo{background:#fff4d6;border:1px solid #ecd48f;color:#6b5414;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:16px}
+  .count{float:right;font-size:12px;color:var(--muted);font-weight:400}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <div id="demoBanner" class="demo hidden">Chế độ xem thử: chưa kết nối Google Sheets, bấm Gửi sẽ không lưu dữ liệu.</div>
+
+  <section id="intro">
+    <div class="eyebrow">Một dự án nhỏ của Duy</div>
+    <h1>Tôi trong <em>mắt bạn</em></h1>
+    <p class="lead">Mình muốn biết mọi người thật sự thấy mình thế nào: ấn tượng đầu tiên, điều bạn quý, điều bạn chưa thích, và cả những điều bạn chưa bao giờ nói thẳng. Bạn cứ viết thật lòng, mình đọc được hết.</p>
+    <ul class="promise">
+      <li><span class="dot">1</span><span><b>Chỉ mình Duy đọc.</b> Không ai khác thấy được những gì bạn viết.</span></li>
+      <li><span class="dot">2</span><span><b>Mặc định là ẩn danh.</b> Không lưu tài khoản, địa chỉ IP hay giờ gửi. Chỉ khi bạn tự để lại tên, Duy mới biết là bạn.</span></li>
+      <li><span class="dot">3</span><span><b>Không ép điền.</b> Chỉ cần viết một câu cũng được.</span></li>
+    </ul>
+  </section>
+
+  <form id="form" novalidate>
+    <!-- Bẫy bot: người thật không thấy ô này -->
+    <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <div class="card">
+      <div class="step">Bước 1</div>
+      <h2>Bạn biết Duy thế nào?</h2>
+      <label class="f">Mối quan hệ <small>(không bắt buộc, bỏ trống nếu sợ bị đoán ra)</small></label>
+      <div class="chips" data-name="relation">
+        <label class="chip"><input type="radio" name="relation" value="Bạn thân"><span>Bạn thân</span></label>
+        <label class="chip"><input type="radio" name="relation" value="Bạn bè"><span>Bạn bè</span></label>
+        <label class="chip"><input type="radio" name="relation" value="Đồng nghiệp"><span>Đồng nghiệp</span></label>
+        <label class="chip"><input type="radio" name="relation" value="Gia đình"><span>Gia đình</span></label>
+        <label class="chip"><input type="radio" name="relation" value="Bạn học"><span>Bạn học</span></label>
+        <label class="chip"><input type="radio" name="relation" value="Mới quen"><span>Mới quen</span></label>
+        <label class="chip"><input type="radio" name="relation" value="Biết qua mạng"><span>Biết qua mạng</span></label>
+        <label class="chip"><input type="radio" name="relation" value="Khác"><span>Khác</span></label>
+      </div>
+      <label class="f">Quen nhau bao lâu rồi? <small>(không bắt buộc)</small></label>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="duration" value="Dưới 1 năm"><span>Dưới 1 năm</span></label>
+        <label class="chip"><input type="radio" name="duration" value="1–3 năm"><span>1–3 năm</span></label>
+        <label class="chip"><input type="radio" name="duration" value="3–10 năm"><span>3–10 năm</span></label>
+        <label class="chip"><input type="radio" name="duration" value="Trên 10 năm"><span>Trên 10 năm</span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step">Bước 2</div>
+      <h2>Nói thật với Duy nhé</h2>
+      <p style="margin:0;color:var(--muted);font-size:14.5px">Viết ô nào cũng được, bỏ trống ô nào cũng được.</p>
+
+      <label class="f" for="words">3 từ để tả Duy</label>
+      <input type="text" id="words" maxlength="200" placeholder="Ví dụ: lầy, chu đáo, hơi cứng đầu">
+
+      <label class="f" for="first">Ấn tượng đầu tiên của bạn về Duy <span class="count" data-for="first"></span></label>
+      <textarea id="first" maxlength="5000" placeholder="Lần đầu gặp, bạn đã nghĩ gì?"></textarea>
+
+      <label class="f" for="like">Điều bạn quý nhất ở Duy <span class="count" data-for="like"></span></label>
+      <textarea id="like" maxlength="5000" placeholder="Điều khiến bạn vẫn muốn chơi với Duy..."></textarea>
+
+      <label class="f" for="dislike">Điều bạn chưa thích, hay khuyết điểm của Duy <span class="count" data-for="dislike"></span></label>
+      <textarea id="dislike" maxlength="5000" placeholder="Cứ nói thẳng, Duy muốn nghe đúng phần này nhất."></textarea>
+
+      <label class="f" for="unsaid">Điều bạn muốn nói nhưng chưa từng nói <span class="count" data-for="unsaid"></span></label>
+      <textarea id="unsaid" maxlength="5000" placeholder="Một lời cảm ơn, một lời xin lỗi, một góp ý..."></textarea>
+    </div>
+
+    <div class="card">
+      <div class="step">Bước 3</div>
+      <h2>Bạn có muốn Duy biết bạn là ai không?</h2>
+      <p style="margin:0;color:var(--muted);font-size:14.5px">Không điền gì thì lời của bạn hoàn toàn ẩn danh, Duy cũng không biết ai viết.</p>
+      <label class="f" for="name">Tên hoặc nickname <small>(nếu muốn Duy biết)</small></label>
+      <input type="text" id="name" maxlength="120" autocomplete="off" placeholder="Để trống = ẩn danh">
+      <div id="fbArea" class="hidden" style="margin-top:12px">
+        <p class="or" id="orLine" style="margin:0 0 10px">hoặc</p>
+        <button type="button" id="fbLogin" class="fb-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12Z"/></svg>
+          Xác nhận bằng Facebook
+        </button>
+        <div id="fbWho" class="fb-who hidden"><img id="fbPic" alt=""><div><div id="fbName" style="font-weight:600"></div><div style="font-size:12.5px;color:var(--muted)">Đã xác nhận qua Facebook</div></div><button type="button" id="fbOut">Bỏ</button></div>
+      </div>
+      <div id="identityNote" class="note">🌙 Bạn đang gửi <b>ẩn danh</b>.</div>
+    </div>
+
+    <div class="card">
+      <div class="step">Bước 4</div>
+      <h2>Duy có được dùng lời của bạn không?</h2>
+      <p style="margin:0;color:var(--muted);font-size:14.5px">Duy định làm vài video kể lại hành trình này.</p>
+      <label class="radio"><input type="radio" name="quote" value="yes" checked><span>Được trích dẫn trong video<small>Luôn giấu tên, kể cả khi bạn để lại tên.</small></span></label>
+      <label class="radio"><input type="radio" name="quote" value="no"><span>Chỉ để Duy đọc<small>Không xuất hiện ở bất cứ đâu.</small></span></label>
+
+      <button class="send" id="send" type="submit">Gửi cho Duy</button>
+      <div class="err" id="err" role="alert"></div>
+    </div>
+  </form>
+
+  <section id="done" class="hidden">
+    <div class="card done">
+      <div style="font-size:40px">🤍</div>
+      <div class="big">Cảm ơn bạn.</div>
+      <p>Duy sẽ đọc thật kỹ, kể cả những câu khó nghe nhất.<br>Nếu thấy dự án này thú vị, gửi nó cho một người cũng quen Duy nhé.</p>
+      <button class="ghost" id="share" type="button">Chia sẻ đường link</button><br>
+      <button class="ghost" id="again" type="button" style="border-color:var(--line);color:var(--muted)">Viết thêm một lượt</button>
+    </div>
+  </section>
+
+  <footer>© Duy · <a href="privacy.html">Quyền riêng tư</a></footer>
+</main>
+
+<script>
+/* ================== CẤU HÌNH ================== */
+const CONFIG = {
+  // URL ứng dụng web Apps Script (kết thúc bằng /exec)
+  ENDPOINT: 'https://script.google.com/macros/s/AKfycbznAgzB7DsUDCZupFiXtXKGpjJVW4nm2U4j9man9V9EBgfpRnWeJ-hnIG3WWb7r0m8AmA/exec',
+  // ID ứng dụng Facebook (để trống = ẩn nút "Xác nhận bằng Facebook")
+  FB_APP_ID: ''
+};
+/* ============================================== */
+
+const $ = s => document.querySelector(s);
+const val = id => document.getElementById(id).value.trim();
+const pick = n => { const c = document.querySelector(`input[name=${n}]:checked`); return c ? c.value : ''; };
+const DEMO = !/^https:\/\/script\.google\.com\//.test(CONFIG.ENDPOINT);
+if (DEMO) $('#demoBanner').classList.remove('hidden');
+const openedAt = Date.now();
+const DRAFT_KEY = 'ttmb_draft_v1';
+const TEXT_IDS = ['name','words','first','like','dislike','unsaid'];
+let fbToken = null;
+
+/* ---- Ẩn danh hay để lại tên: tự xác định theo ô tên ---- */
+function syncIdentity(){
+  const n = fbToken ? $('#fbName').textContent : val('name');
+  const note = $('#identityNote');
+  if (n) { note.innerHTML = '☀️ Duy sẽ biết bạn là <b></b>.'; note.querySelector('b').textContent = n; }
+  else note.innerHTML = '🌙 Bạn đang gửi <b>ẩn danh</b>.';
+}
+$('#name').addEventListener('input', syncIdentity);
+
+/* ---- Bỏ chọn chip khi bấm lần nữa ---- */
+document.querySelectorAll('.chip input').forEach(inp => {
+  inp.addEventListener('click', e => {
+    if (inp.dataset.was === '1') { inp.checked = false; inp.dataset.was = ''; }
+    else { document.querySelectorAll(`input[name=${inp.name}]`).forEach(o => o.dataset.was=''); inp.dataset.was='1'; }
+    saveDraft();
+  });
+});
+
+/* ---- Đếm ký tự ---- */
+document.querySelectorAll('.count').forEach(c => {
+  const t = document.getElementById(c.dataset.for);
+  const upd = () => c.textContent = t.value.length > 3500 ? `${t.value.length}/5000` : '';
+  t.addEventListener('input', upd);
+});
+
+/* ---- Lưu nháp trên máy người viết (phòng khi lỡ đóng trình duyệt Facebook) ---- */
+function saveDraft(){
+  try{
+    const d = {}; TEXT_IDS.forEach(id => d[id] = document.getElementById(id).value);
+    ['relation','duration','quote'].forEach(n => { const c = document.querySelector(`input[name=${n}]:checked`); d['_'+n] = c ? c.value : ''; });
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+  }catch(e){}
+}
+function loadDraft(){
+  try{
+    const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); if (!d) return;
+    TEXT_IDS.forEach(id => { if (d[id]) document.getElementById(id).value = d[id]; });
+    ['relation','duration','quote'].forEach(n => { if (d['_'+n]) { const el = document.querySelector(`input[name=${n}][value="${d['_'+n]}"]`); if (el){ el.checked = true; el.dataset.was='1'; } } });
+  }catch(e){}
+}
+function clearDraft(){ try{ localStorage.removeItem(DRAFT_KEY); }catch(e){} }
+document.addEventListener('input', saveDraft);
+loadDraft(); syncIdentity();
+
+/* ---- Facebook Login (tuỳ chọn) ---- */
+if (CONFIG.FB_APP_ID) {
+  $('#fbArea').classList.remove('hidden');
+  window.fbAsyncInit = () => FB.init({ appId: CONFIG.FB_APP_ID, cookie: false, xfbml: false, version: 'v21.0' });
+  const s = document.createElement('script'); s.async = true; s.defer = true; s.crossOrigin = 'anonymous';
+  s.src = 'https://connect.facebook.net/vi_VN/sdk.js'; document.head.appendChild(s);
+  $('#fbLogin').onclick = () => {
+    if (!window.FB) return showErr('Facebook đang tải, bạn thử lại sau vài giây nhé.');
+    FB.login(res => {
+      if (!res.authResponse) return;
+      fbToken = res.authResponse.accessToken;
+      FB.api('/me', { fields: 'name,picture.width(80)' }, me => {
+        $('#fbName').textContent = me.name || 'Tài khoản Facebook';
+        if (me.picture) $('#fbPic').src = me.picture.data.url;
+        $('#fbLogin').classList.add('hidden'); $('#orLine').classList.add('hidden');
+        $('#name').value = ''; $('#name').disabled = true; $('#fbWho').classList.remove('hidden'); syncIdentity();
+      });
+    }, { scope: 'public_profile' });
+  };
+  $('#fbOut').onclick = () => {
+    fbToken = null; try { FB.logout(); } catch(e){}
+    $('#fbLogin').classList.remove('hidden'); $('#orLine').classList.remove('hidden');
+    $('#name').disabled = false; $('#fbWho').classList.add('hidden'); syncIdentity();
+  };
+}
+
+/* ---- Gửi ---- */
+const ERRORS = {
+  empty: 'Bạn viết ít nhất một ô ở Bước 2 nhé.',
+  too_fast: 'Gửi nhanh quá! Đọc lại một chút rồi bấm Gửi lần nữa nhé.',
+  busy: 'Đang có nhiều người gửi cùng lúc, bạn thử lại sau một phút nhé.',
+  fb_invalid: 'Không xác nhận được Facebook. Bấm "Bỏ" để tự điền tên, hoặc gửi ẩn danh.',
+  server: 'Có lỗi ở máy chủ. Bạn thử lại giúp Duy nhé.',
+  network: 'Mất kết nối mạng. Nội dung vẫn được giữ, bạn thử lại nhé.'
+};
+function showErr(m){ $('#err').textContent = m || ''; }
+
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault(); showErr('');
+  const mode = (fbToken || val('name')) ? 'named' : 'anon';
+  const answers = { relation: pick('relation'), duration: pick('duration'),
+    words: val('words'), first: val('first'), like: val('like'), dislike: val('dislike'), unsaid: val('unsaid') };
+  if (![answers.words, answers.first, answers.like, answers.dislike, answers.unsaid].some(Boolean)) return showErr(ERRORS.empty);
+
+  // Không điền tên = ẩn danh: KHÔNG gửi bất kỳ thông tin nhận diện nào
+  const payload = { mode, answers, quote: pick('quote'),
+    elapsed: Date.now() - openedAt, website: document.querySelector('[name=website]').value };
+  if (mode === 'named') {
+    if (fbToken) payload.fbToken = fbToken;
+    else payload.name = val('name');
+  }
+
+  const btn = $('#send'); btn.disabled = true; btn.textContent = 'Đang gửi...';
+  try {
+    let res;
+    if (DEMO) { await new Promise(r => setTimeout(r, 700)); res = { ok: true }; }
+    else {
+      const r = await fetch(CONFIG.ENDPOINT, { method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+      res = await r.json();
+    }
+    if (!res.ok) throw new Error(res.error || 'server');
+    clearDraft();
+    $('#form').classList.add('hidden'); $('#intro').classList.add('hidden');
+    $('#done').classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (err) {
+    showErr(ERRORS[err.message] || ERRORS.network);
+  } finally {
+    btn.disabled = false; btn.textContent = 'Gửi cho Duy';
+  }
+});
+
+$('#share').onclick = async () => {
+  const data = { title: 'Tôi trong mắt bạn', text: 'Nói thật với Duy đi, có thể ẩn danh:', url: location.href.split('#')[0] };
+  try { if (navigator.share) await navigator.share(data);
+        else { await navigator.clipboard.writeText(data.url); $('#share').textContent = 'Đã sao chép link ✓'; } } catch(e){}
+};
+$('#again').onclick = () => location.reload();
+</script>
+</body>
+</html>
